@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hrithik Sagar Rachakonda — Vision-Language Models · Document Grounding</title>
+<meta name="description" content="Hrithik Sagar Rachakonda — AI researcher at CVIT, IIIT Hyderabad and BharatGen. Vision-language models, document grounding, multimodal reasoning. DoCoG (ECCV 2026), M3Grounder (CVPR 2026), Patram-7B.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ————————————————————————————————————————
+   DESIGN SYSTEM — "the annotated document"
+   The page behaves like a paper a model has grounded:
+   key spans carry highlighter marks; metadata is set
+   in mono like arXiv IDs; figures are schematic docs
+   with mask overlays.
+———————————————————————————————————————— */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --paper:#FCFCFA;
+  --paper-2:#F4F4F0;
+  --ink:#16181D;
+  --muted:#565B65;
+  --faint:#9BA0A8;
+  --line:#E5E5DF;
+  --mark:#FFE873;            /* highlighter */
+  --mark-soft:rgba(255,225,90,.42);
+  --link:#2545C8;            /* annotation blue */
+  --mask-a:rgba(37,69,200,.16);   /* schematic masks */
+  --mask-b:rgba(255,205,40,.55);
+  --mask-c:rgba(35,160,120,.28);
+  --serif:'Newsreader',Georgia,serif;
+  --sans:'Instrument Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16.5px;
+  line-height:1.68;
+  -webkit-font-smoothing:antialiased;
+}
+
+::selection{background:var(--mark);color:var(--ink)}
+
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
+
+.wrap{max-width:960px;margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
+
+/* ——— the signature: grounding mark ——— */
+.mark{
+  position:relative;
+  background:linear-gradient(to top,var(--mark-soft) 0 62%,transparent 62%);
+  border-radius:2px;
+  background-size:0% 100%;background-repeat:no-repeat;
+  animation:ground .7s ease forwards;
+}
+.mark.m2{animation-delay:.4s}
+@keyframes ground{to{background-size:100% 100%}}
+
+/* ——— nav ——— */
+nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(252,252,250,.88);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:960px;margin:0 auto;
+  padding:0 clamp(1.25rem,4vw,2.5rem);
+  height:58px;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.nav-name{font-family:var(--serif);font-size:1.08rem;font-weight:500;color:var(--ink)}
+.nav-name:hover{text-decoration:none}
+.nav-links{display:flex;gap:1.6rem;list-style:none}
+.nav-links a{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);
+}
+.nav-links a:hover{color:var(--ink);text-decoration:none}
+
+/* ——— hero ——— */
+header.hero{padding:clamp(4rem,11vh,7.5rem) 0 clamp(3rem,7vh,5rem)}
+.kicker{
+  font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:1.4rem;
+}
+.hero h1{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(2.1rem,5.2vw,3.5rem);
+  line-height:1.2;letter-spacing:-.01em;
+  max-width:22ch;text-wrap:balance;
+}
+.hero h1 em{font-style:italic}
+.hero p.lede{
+  margin-top:1.6rem;max-width:58ch;
+  font-size:clamp(1rem,1.5vw,1.12rem);color:var(--muted);
+}
+.hero p.lede b{color:var(--ink);font-weight:600}
+.hero-links{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+.hero-links a{
+  font-family:var(--mono);font-size:.8rem;color:var(--ink);
+  border-bottom:1px solid var(--line);padding-bottom:1px;
+}
+.hero-links a:hover{border-color:var(--ink);text-decoration:none}
+
+/* ——— sections ——— */
+section{padding:clamp(2.6rem,6vh,4.2rem) 0;border-top:1px solid var(--line)}
+h2.sec{
+  font-family:var(--mono);font-size:.74rem;font-weight:500;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  margin-bottom:2rem;display:flex;align-items:baseline;gap:.75rem;
+}
+h2.sec::after{content:"";flex:1;height:1px;background:var(--line);transform:translateY(-3px)}
+
+/* ——— news ——— */
+.news{display:grid;gap:.85rem}
+.news-item{display:grid;grid-template-columns:108px 1fr;gap:1.25rem;align-items:baseline}
+.news-date{font-family:var(--mono);font-size:.76rem;color:var(--faint);white-space:nowrap}
+.news-item p{font-size:.97rem;color:var(--muted)}
+.news-item p b{color:var(--ink);font-weight:600}
+
+/* ——— featured research ——— */
+.paper{
+  display:grid;grid-template-columns:200px 1fr;gap:2.25rem;
+  padding:2rem 0;align-items:start;
+}
+.paper + .paper{border-top:1px dashed var(--line)}
+.fig{
+  border:1px solid var(--line);border-radius:6px;background:#fff;
+  aspect-ratio:4/3.4;padding:14px;overflow:hidden;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.paper:hover .fig{transform:translateY(-3px);box-shadow:0 10px 30px rgba(22,24,29,.08)}
+.fig svg{width:100%;height:100%;display:block}
+.venue{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;
+  color:var(--ink);background:var(--mark);border-radius:3px;
+  display:inline-block;padding:.14rem .5rem;margin-bottom:.7rem;
+}
+.venue.soft{background:var(--paper-2);color:var(--muted)}
+.paper h3{
+  font-family:var(--serif);font-weight:500;font-size:1.42rem;line-height:1.28;
+  margin-bottom:.4rem;letter-spacing:-.005em;
+}
+.authors{font-size:.9rem;color:var(--muted);margin-bottom:.7rem}
+.authors b{color:var(--ink);font-weight:600}
+.authors .note{font-family:var(--mono);font-size:.73rem;color:var(--faint)}
+.paper p.abs{font-size:.94rem;color:var(--muted);max-width:62ch}
+.paper-links{margin-top:.9rem;display:flex;flex-wrap:wrap;gap:.45rem 1.3rem}
+.paper-links a{font-family:var(--mono);font-size:.78rem}
+
+/* ——— experience ——— */
+.xp{display:grid;grid-template-columns:150px 1fr;gap:1.5rem;padding:1.4rem 0}
+.xp + .xp{border-top:1px dashed var(--line)}
+.xp-when{font-family:var(--mono);font-size:.76rem;color:var(--faint);padding-top:.35rem}
+.xp h3{font-family:var(--serif);font-weight:500;font-size:1.15rem}
+.xp .org{font-size:.86rem;color:var(--muted);margin-bottom:.45rem}
+.xp p.desc{font-size:.93rem;color:var(--muted);max-width:64ch}
+.xp p.desc b{color:var(--ink);font-weight:600}
+
+/* ——— open source ——— */
+.oss{display:grid;gap:.7rem}
+.oss-item{display:flex;gap:.9rem;align-items:baseline;font-size:.95rem;color:var(--muted);flex-wrap:wrap}
+.oss-item code{
+  font-family:var(--mono);font-size:.8rem;color:var(--ink);
+  background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:.08rem .45rem;
+  white-space:nowrap;
+}
+
+/* ——— contact / footer ——— */
+footer{border-top:1px solid var(--line);padding:clamp(2.6rem,6vh,4rem) 0 2.5rem}
+.contact-line{
+  font-family:var(--serif);font-size:clamp(1.35rem,2.8vw,1.9rem);font-weight:400;
+  max-width:34ch;line-height:1.4;margin-bottom:1.8rem;text-wrap:balance;
+}
+.foot-links{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-bottom:2.5rem}
+.foot-links a{font-family:var(--mono);font-size:.8rem;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:1px}
+.foot-links a:hover{border-color:var(--ink);text-decoration:none}
+.colophon{font-family:var(--mono);font-size:.72rem;color:var(--faint)}
+
+/* ——— reveal on scroll ——— */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+.more-link{font-family:var(--mono);font-size:.8rem;display:inline-block;margin-top:1.6rem}
+
+/* ——— responsive ——— */
+@media (max-width:720px){
+  .nav-links{display:none}
+  .paper{grid-template-columns:1fr;gap:1.1rem}
+  .fig{max-width:240px}
+  .xp{grid-template-columns:1fr;gap:.3rem}
+  .news-item{grid-template-columns:1fr;gap:.1rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-name" href="#">Hrithik Sagar</a>
+    <ul class="nav-links">
+      <li><a href="#news">News</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="publications.html">Publications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ══════════ HERO ══════════ -->
+<header class="hero">
+  <p class="kicker">Rachakonda Hrithik Sagar · CVIT, IIIT Hyderabad · BharatGen</p>
+  <h1>I build vision–language models that <span class="mark">ground their answers</span> — <em>pixel by pixel</em> — in the <span class="mark m2">documents they read</span>.</h1>
+  <p class="lede">
+    MS by Research student at <b>CVIT Lab, IIIT Hyderabad</b> and AI Research Engineer at <b>BharatGen</b>.
+    My work spans grounded chain-of-thought reasoning, mask-based document grounding, and large-scale
+    multilingual VLM training — including <b>DoCoG</b> (ECCV 2026), <b>M3Grounder</b> (CVPR 2026),
+    and <b>Patram-7B</b>, India's first foundational document VLM.
+  </p>
+  <div class="hero-links">
+    <a href="mailto:hrithiksagar.rachakonda@gmail.com">email</a>
+    <a href="https://scholar.google.com/citations?user=pfHRAAkAAAAJ" target="_blank" rel="noopener">scholar</a>
+    <a href="https://github.com/hrithiksagar" target="_blank" rel="noopener">github</a>
+    <a href="https://linkedin.com/in/hrithiksagar" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://huggingface.co/bharatgenai/patram-7b-instruct" target="_blank" rel="noopener">huggingface</a>
+    <a href="cv.pdf" target="_blank">cv&nbsp;↓</a>
+  </div>
+  <!-- Optional headshot: drop photo.jpg in the repo root and uncomment.
+  <img src="photo.jpg" alt="Hrithik Sagar Rachakonda" style="width:120px;height:120px;border-radius:8px;object-fit:cover;margin-top:2rem;border:1px solid var(--line)">
+  -->
+</header>
+
+<!-- ══════════ NEWS ══════════ -->
+<section id="news">
+  <h2 class="sec">News</h2>
+  <div class="news">
+    <!-- TODO: verify/adjust dates -->
+    <div class="news-item reveal"><span class="news-date">2026</span><p><b>DoCoG</b> accepted to <b>ECCV 2026</b> (Malmö, Sweden) — equal-contribution first author.</p></div>
+    <div class="news-item reveal"><span class="news-date">2026</span><p><b>M3Grounder</b> accepted to <b>CVPR 2026</b> main conference — equal-contribution second author.</p></div>
+    <div class="news-item reveal"><span class="news-date">2025</span><p>Merged pull requests in <b>openai/gpt-oss</b> and <b>QwenLM/Qwen3-VL</b>.</p></div>
+    <div class="news-item reveal"><span class="news-date">2025</span><p><b>Patram-7B</b> released on HuggingFace and IndiaAI AIKosh — India's first foundational document VLM, supporting 22 Indian languages.</p></div>
+  </div>
+</section>
+
+<!-- ══════════ FEATURED RESEARCH ══════════ -->
+<section id="research">
+  <h2 class="sec">Selected Research</h2>
+
+  <!-- DoCoG -->
+  <article class="paper reveal">
+    <div class="fig" aria-hidden="true">
+      <!-- schematic: document + grounded chain-of-thought -->
+      <svg viewBox="0 0 200 170">
+        <rect x="8" y="6" width="120" height="158" rx="4" fill="#fff" stroke="#E5E5DF"/>
+        <rect x="20" y="20" width="96" height="5" rx="2.5" fill="#D8D8D2"/>
+        <rect x="20" y="32" width="80" height="5" rx="2.5" fill="#E5E5DF"/>
+        <rect x="20" y="50" width="60" height="26" rx="3" fill="rgba(37,69,200,.16)"/>
+        <rect x="20" y="56" width="48" height="4" rx="2" fill="#B9C4EE"/>
+        <rect x="20" y="65" width="52" height="4" rx="2" fill="#B9C4EE"/>
+        <rect x="88" y="50" width="28" height="26" rx="3" fill="rgba(35,160,120,.28)"/>
+        <rect x="20" y="88" width="96" height="30" rx="3" fill="rgba(255,205,40,.55)"/>
+        <rect x="26" y="95" width="80" height="4" rx="2" fill="#C9A93A"/>
+        <rect x="26" y="104" width="66" height="4" rx="2" fill="#C9A93A"/>
+        <rect x="20" y="130" width="88" height="5" rx="2.5" fill="#E5E5DF"/>
+        <rect x="20" y="142" width="70" height="5" rx="2.5" fill="#E5E5DF"/>
+        <circle cx="158" cy="40" r="9" fill="none" stroke="#2545C8" stroke-width="1.5"/>
+        <circle cx="158" cy="85" r="9" fill="none" stroke="#C9A93A" stroke-width="1.5"/>
+        <circle cx="158" cy="130" r="9" fill="none" stroke="#23A078" stroke-width="1.5"/>
+        <path d="M158 49 L158 76 M158 94 L158 121" stroke="#9BA0A8" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <path d="M116 63 C138 58 146 48 150 44" stroke="#2545C8" stroke-width="1.2" fill="none" stroke-dasharray="3 3"/>
+        <path d="M116 103 C136 100 144 92 150 88" stroke="#C9A93A" stroke-width="1.2" fill="none" stroke-dasharray="3 3"/>
+        <text x="158" y="44" font-size="9" text-anchor="middle" fill="#2545C8" font-family="monospace">1</text>
+        <text x="158" y="89" font-size="9" text-anchor="middle" fill="#C9A93A" font-family="monospace">2</text>
+        <text x="158" y="134" font-size="9" text-anchor="middle" fill="#23A078" font-family="monospace">3</text>
+      </svg>
+    </div>
+    <div>
+      <span class="venue">ECCV 2026</span>
+      <h3>DoCoG: Mask-based Multi-Type Grounded Chain-of-Thought for Document QA</h3>
+      <p class="authors">Sai Madhusudan*, Jyothi Swaroopa*, <b>Hrithik Sagar*</b>, et&nbsp;al. <span class="note">(*equal contribution)</span></p>
+      <p class="abs">Extends grounding beyond answers to the reasoning itself: every step of the chain-of-thought is grounded in textual <em>and</em> graphical document elements through a Grounding Interaction Module with dedicated grounding tokens — so you can see exactly where each reasoning step looks.</p>
+      <div class="paper-links">
+        <a href="#" target="_blank">paper</a>
+        <a href="https://docog-eccv.github.io" target="_blank">project page</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- M3Grounder -->
+  <article class="paper reveal">
+    <div class="fig" aria-hidden="true">
+      <!-- schematic: multi-span, multi-granular masks -->
+      <svg viewBox="0 0 200 170">
+        <rect x="24" y="6" width="152" height="158" rx="4" fill="#fff" stroke="#E5E5DF"/>
+        <rect x="38" y="20" width="124" height="6" rx="3" fill="#D8D8D2"/>
+        <rect x="38" y="36" width="56" height="4" rx="2" fill="rgba(255,205,40,.55)"/>
+        <rect x="100" y="36" width="40" height="4" rx="2" fill="#E5E5DF"/>
+        <rect x="38" y="45" width="102" height="4" rx="2" fill="#E5E5DF"/>
+        <rect x="38" y="54" width="34" height="4" rx="2" fill="rgba(255,205,40,.55)"/>
+        <rect x="78" y="54" width="62" height="4" rx="2" fill="#E5E5DF"/>
+        <rect x="38" y="72" width="58" height="40" rx="3" fill="rgba(37,69,200,.16)"/>
+        <rect x="104" y="72" width="58" height="40" rx="3" fill="none" stroke="#23A078" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <rect x="112" y="80" width="42" height="4" rx="2" fill="#9ED4C0"/>
+        <rect x="112" y="89" width="36" height="4" rx="2" fill="#9ED4C0"/>
+        <rect x="112" y="98" width="40" height="4" rx="2" fill="#9ED4C0"/>
+        <rect x="38" y="124" width="124" height="4" rx="2" fill="#E5E5DF"/>
+        <rect x="38" y="133" width="70" height="4" rx="2" fill="rgba(255,205,40,.55)"/>
+        <rect x="114" y="133" width="48" height="4" rx="2" fill="#E5E5DF"/>
+        <rect x="38" y="142" width="106" height="4" rx="2" fill="#E5E5DF"/>
+      </svg>
+    </div>
+    <div>
+      <span class="venue">CVPR 2026</span>
+      <h3>M3Grounder: Mask-Based Multi-Span and Multi-Granular Grounding for Document QA</h3>
+      <p class="authors">…, Jyothi Swaroopa†, <b>Hrithik Sagar†</b>, et&nbsp;al. <span class="note">(†equal contribution)</span></p>
+      <p class="abs">Mask-based grounding that handles answers scattered across multiple spans and granularities — words, lines, blocks, figures. Introduces <b>GroundingDocQA</b>: 200K documents, 2M QA pairs. State-of-the-art on DOGR-Bench, BoundingDocs, and MMDocBench.</p>
+      <div class="paper-links">
+        <a href="https://m3grounder.github.io/" target="_blank" rel="noopener">project page</a>
+        <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Venna_M3Grounder_Mask-Based_Multi-Span_and_Multi-Granular_Grounding_for_Document_QA_CVPR_2026_paper.pdf" target="_blank">paper</a>
+        <a href="https://huggingface.co/spaces/m3grounder/m3grounder" target="_blank">dataset</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- Patram -->
+  <article class="paper reveal">
+    <div class="fig" aria-hidden="true">
+      <!-- schematic: multilingual document → model -->
+      <svg viewBox="0 0 200 170">
+        <rect x="14" y="14" width="100" height="140" rx="4" fill="#fff" stroke="#E5E5DF"/>
+        <rect x="26" y="28" width="76" height="6" rx="3" fill="#D8D8D2"/>
+        <text x="26" y="62" font-size="16" fill="#565B65" font-family="serif">అ</text>
+        <text x="48" y="62" font-size="16" fill="#565B65" font-family="serif">हि</text>
+        <text x="70" y="62" font-size="16" fill="#565B65" font-family="serif">ਪ</text>
+        <text x="90" y="62" font-size="16" fill="#565B65" font-family="serif">A</text>
+        <rect x="26" y="74" width="76" height="4" rx="2" fill="#E5E5DF"/>
+        <rect x="26" y="83" width="60" height="4" rx="2" fill="#E5E5DF"/>
+        <rect x="26" y="96" width="76" height="24" rx="3" fill="rgba(255,205,40,.55)"/>
+        <rect x="26" y="130" width="52" height="4" rx="2" fill="#E5E5DF"/>
+        <rect x="26" y="139" width="66" height="4" rx="2" fill="#E5E5DF"/>
+        <rect x="132" y="56" width="54" height="54" rx="8" fill="none" stroke="#2545C8" stroke-width="1.5"/>
+        <text x="159" y="80" font-size="9.5" text-anchor="middle" fill="#2545C8" font-family="monospace">Patram</text>
+        <text x="159" y="93" font-size="9.5" text-anchor="middle" fill="#2545C8" font-family="monospace">7B</text>
+        <path d="M114 84 L130 84" stroke="#9BA0A8" stroke-width="1.2"/>
+        <path d="M126 80 L131 84 L126 88" fill="none" stroke="#9BA0A8" stroke-width="1.2"/>
+      </svg>
+    </div>
+    <div>
+      <span class="venue soft">Open Model · HuggingFace + IndiaAI AIKosh</span>
+      <h3>Patram-7B: India's First Foundational Document VLM</h3>
+      <p class="authors">BharatGen · <b>Hrithik Sagar</b> — synthetic data engine, multi-node training, benchmarking lead</p>
+      <p class="abs">Supports <b>22 Indian languages</b>. Built the synthetic data engine that generated <b>10M QA pairs across 400K documents</b>, ran multi-node training on <b>64 H100 GPUs</b>, and led all benchmarking for the release.</p>
+      <div class="paper-links">
+        <a href="https://huggingface.co/bharatgenai/patram-7b-instruct" target="_blank" rel="noopener">model</a>
+        <a href="#" target="_blank">aikosh</a>
+      </div>
+    </div>
+  </article>
+
+  <a class="more-link" href="publications.html">full publication list →</a>
+</section>
+
+<!-- ══════════ EXPERIENCE ══════════ -->
+<section id="experience">
+  <h2 class="sec">Experience</h2>
+
+  <div class="xp reveal">
+    <div class="xp-when">Jan 2025 — present</div>
+    <div>
+      <h3>AI Research Engineer</h3>
+      <p class="org">BharatGen · IndiaAI — Hyderabad</p>
+      <p class="desc">Core contributor to <b>Patram-7B</b>: synthetic data generation at 10M-QA-pair scale, multi-node H100 training, evaluation and benchmarking. vLLM inference optimization with significant latency reduction in production serving.</p>
+    </div>
+  </div>
+
+  <div class="xp reveal">
+    <div class="xp-when">2024 — present</div>
+    <div>
+      <h3>MS by Research · Research Assistant</h3>
+      <p class="org">CVIT Lab, IIIT Hyderabad</p>
+      <p class="desc">Research on mask-based document grounding and grounded multimodal reasoning — leading to <b>M3Grounder</b> (CVPR 2026) and <b>DoCoG</b> (ECCV 2026).</p>
+    </div>
+  </div>
+
+  <div class="xp reveal">
+    <div class="xp-when">2022 — 2024</div>
+    <div>
+      <h3>Machine Learning Engineer</h3>
+      <p class="org">Tech At Core · Hyderabad</p>
+      <p class="desc">Shipped NLP and computer-vision systems for client deployments; engineered a patent-pending drone-ML device combining onboard vision inference with autonomous navigation.</p>
+    </div>
+  </div>
+
+  <div class="xp reveal">
+    <div class="xp-when">2019 — 2023</div>
+    <div>
+      <h3>B.Tech CSE (AI &amp; ML)</h3>
+      <p class="org">Sharda University — full tuition scholarship for academic excellence · GPA 8.40</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ OPEN SOURCE & SYSTEMS ══════════ -->
+<section id="oss">
+  <h2 class="sec">Open Source &amp; Systems</h2>
+  <div class="oss">
+    <div class="oss-item reveal"><code>openai/gpt-oss</code><span>Merged pull request — <a href="https://github.com/openai/gpt-oss/pull/150" target="_blank">PR link</a></span></div>
+    <div class="oss-item reveal"><code>QwenLM/Qwen3-VL</code><span>Merged pull request — <a href="https://github.com/QwenLM/Qwen3-VL/pull/1484" target="_blank">PR link 1 </a> — <a href="https://github.com/QwenLM/Qwen3-VL/pull/1507" target="_blank">PR link 2 </a> </span></div>
+     <!-- https://github.com/openai/gpt-oss/pull/150 -->
+    <div class="oss-item reveal"><code>vLLM</code><span>Production inference optimization: significant serving-latency reduction for document VLM workloads </span></div>
+    <div class="oss-item reveal"><code>240 × H100</code><span>Multi-node (30 Nodes) distributed training for Patram-7B pre-training and instruction tuning</span></div>
+  </div>
+</section>
+
+<!-- ══════════ CONTACT ══════════ -->
+<footer id="contact">
+  <p class="contact-line">Open to research collaborations and conversations about grounding, multimodal reasoning, and multilingual VLMs. Say hello at ECCV 2026 in Malmö.</p>
+  <div class="foot-links">
+    <a href="mailto:hrithiksagar.rachakonda@gmail.com">hrithiksagar.rachakonda@gmail.com</a>
+    <a href="https://scholar.google.com/citations?user=pfHRAAkAAAAJ" target="_blank" rel="noopener">google scholar</a>
+    <a href="https://github.com/hrithiksagar" target="_blank" rel="noopener">github</a>
+    <a href="https://linkedin.com/in/hrithiksagar" target="_blank" rel="noopener">linkedin</a>
+  </div>
+  <p class="colophon">© 2026 Rachakonda Hrithik Sagar · Hyderabad, India</p>
+</footer>
+
+</div><!-- /wrap -->
+
+<script>
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const sib=[...e.target.parentElement.querySelectorAll('.reveal')];
+      setTimeout(()=>e.target.classList.add('in'), Math.max(0,sib.indexOf(e.target))*70);
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.1,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
