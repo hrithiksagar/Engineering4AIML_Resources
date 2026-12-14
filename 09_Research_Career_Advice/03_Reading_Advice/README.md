@@ -4,7 +4,7 @@
 
 How to read a paper (Keshav) 
 
-1. [Link 2](http://ccr.sigcomm.org/online/files/p83-keshavA.pdf)
+1. [How to Read a Paper (S. Keshav)](http://ccr.sigcomm.org/online/files/p83-keshavA.pdf)
 
 2. [How to Read More Research Papers?](https://www.louisbouchard.ai/research-papers/)
 

@@ -25,8 +25,7 @@ Instantly Better Presentations :
 
 **Powerpoint**
 
-![Untitled]
-(Professional_Advices/Presentation Advice/Presentation_Advice/Untitled.png)
+![Four PowerPoint rules: one message per slide, contrast and size, do not read your slides, at most six objects](images/powerpoint-slide-rules.png)
 
 **A thread on designing visually appealing slides :** 
 
@@ -49,5 +48,4 @@ Dual Funnel :
 
 1. [https://twitter.com/rodriguesjm6/status/1476580189316562953](https://twitter.com/rodriguesjm6/status/1476580189316562953)
 
-![Untitled]
-(Professional_Advices/Presentation Advice/Presentation_Advice/Untitled_1.png)
+![Short speeches take longer to prepare](images/short-speeches-take-longer-to-prepare.png)

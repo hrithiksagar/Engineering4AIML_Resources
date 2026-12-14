@@ -12,4 +12,4 @@ Quality v/s Quantity
 
 2. [Written by Witten:  So long, and thanks for all the tips](https://imstat.org/2022/04/01/written-by-witten-so-long-and-thanks-for-all-the-tips/)
 
-![Untitled](Untitled.png)
+![Sketchplanations: ask the question at talks](images/ask-the-question-at-talks.png)

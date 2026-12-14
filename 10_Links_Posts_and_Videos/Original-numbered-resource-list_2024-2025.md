@@ -1,4 +1,52 @@
-# ML-Notes
+# Original numbered resource list (2024-2025)
+
+> **This is the original `Main/README.md`, kept for its 64 links and commentary.** The files it mentions were renamed and moved in the Dec 2026 restructure, so many paths written inside the list (for example `Notes from Group/…`, `Personal_Notes/…`, `Research Papers/…`) are stale. Use the table below to find the file behind each entry, and the [topic index](README.md) to browse the same links by subject.
+>
+> Known quirks in the original text: number 8 is used twice, number 64 is empty, entry 35 describes Aria as an *emotion-recognition* model (it is a multimodal MoE LLM, see the [post summary](linkedin_posts/Aria-multimodal-MoE_Vaibhav-Srivastav.md)), the first link of entry 51 is a copy of entry 49's PEFT link, and entries 16 and 25 are the same CS336 link.
+
+## Where each local file lives now
+
+| Entry | File | New location |
+|---|---|---|
+| 1 | FlashAttention handwritten notes | [FlashAttention_handwritten-notes_2024-10-07.pdf](../04_Training_and_Inference_at_Scale/handwritten_notes/FlashAttention_handwritten-notes_2024-10-07.pdf) |
+| 2 | Transformer decoder notes | [Transformer-Encoder-Decoder-Architecture_handwritten-notes_2024-08-23.pdf](../03_Transformers_and_LLMs/handwritten_notes/Transformer-Encoder-Decoder-Architecture_handwritten-notes_2024-08-23.pdf) |
+| 3 | Qwen2.5 summary notes | [Qwen2.5-blog-summary_handwritten-notes_2024-10-11.pdf](../03_Transformers_and_LLMs/handwritten_notes/Qwen2.5-blog-summary_handwritten-notes_2024-10-11.pdf) |
+| 4 | Qwen2-VL notes | [Qwen2-VL_handwritten-notes_2024-10-11.pdf](../06_Vision_Language_and_Document_AI/handwritten_notes/Qwen2-VL_handwritten-notes_2024-10-11.pdf) |
+| 5 | Inference-optimisation notes | [Transformer-inference-optimization-GPU-KV-cache_handwritten-notes_2024-10-14.pdf](../04_Training_and_Inference_at_Scale/handwritten_notes/Transformer-inference-optimization-GPU-KV-cache_handwritten-notes_2024-10-14.pdf) |
+| 6 | Quantization notes | [How-quantization-works_handwritten-notes_2024-10-15.pdf](../04_Training_and_Inference_at_Scale/handwritten_notes/How-quantization-works_handwritten-notes_2024-10-15.pdf) |
+| 7 | QLoRA checklist | [QLoRA-reading-checklist_links.txt](original_txt_files/QLoRA-reading-checklist_links.txt) |
+| 8 (second) | Asynchronous Python notes | [Python-Asyncio-Asynchronous-Programming_handwritten-notes_2024-10-30.pdf](../05_RAG_Evaluation_and_MLOps/handwritten_notes/Python-Asyncio-Asynchronous-Programming_handwritten-notes_2024-10-30.pdf) |
+| 9 | Mixture of Experts article | [Mixture-of-Experts-Explained_saved-article_Hugging-Face_2023-12-11.pdf](../03_Transformers_and_LLMs/saved_articles/Mixture-of-Experts-Explained_saved-article_Hugging-Face_2023-12-11.pdf) |
+| 10 | Stanford LLM lecture compute note | [Stanford-CS229-LLM-lecture_Llama3-training-compute-6ND_handwritten-note_2024-11-09.jpg](../04_Training_and_Inference_at_Scale/handwritten_notes/Stanford-CS229-LLM-lecture_Llama3-training-compute-6ND_handwritten-note_2024-11-09.jpg) |
+| 11 | GPT tokenizer notes | [GPT-2-Tokenizer-BPE-Karpathy_handwritten-notes_2024-11-10.pdf](../03_Transformers_and_LLMs/handwritten_notes/GPT-2-Tokenizer-BPE-Karpathy_handwritten-notes_2024-11-10.pdf) |
+| 12 | Llama 3.1 notes | [Llama-3.1-Paper-Pretraining_handwritten-notes_2024-11-11.pdf](../03_Transformers_and_LLMs/handwritten_notes/Llama-3.1-Paper-Pretraining_handwritten-notes_2024-11-11.pdf) |
+| 12 (paper) | Llama 3.1 paper (highlighted) | [Llama-3.1_The-Llama-3-Herd-of-Models_Meta-2024_highlighted-by-Hrithik.pdf](../07_Research_Papers/02_LLM_Families_and_Technical_Reports/Llama-3.1_The-Llama-3-Herd-of-Models_Meta-2024_highlighted-by-Hrithik.pdf) |
+| 13 | GPT-1 notes | [GPT-1-Paper-Generative-Pretraining_handwritten-notes_2024-11-11.pdf](../03_Transformers_and_LLMs/handwritten_notes/GPT-1-Paper-Generative-Pretraining_handwritten-notes_2024-11-11.pdf) |
+| 14 | Reproducing GPT-2 links | [Reproducing-GPT-2-from-scratch_Karpathy-video-and-own-repo_links.txt](original_txt_files/Reproducing-GPT-2-from-scratch_Karpathy-video-and-own-repo_links.txt) |
+| 15 | Annotated Transformer link | [Annotated-Transformer_Harvard-NLP_link.txt](original_txt_files/Annotated-Transformer_Harvard-NLP_link.txt) |
+| 20 | Llama 3.2 post (saved) | [Llama-3.2_Meta-blog-post_saved-web-page_2024-09_highlighted-by-Hrithik.pdf](../07_Research_Papers/02_LLM_Families_and_Technical_Reports/Llama-3.2_Meta-blog-post_saved-web-page_2024-09_highlighted-by-Hrithik.pdf) |
+| 26 | GAN/LSTM/RNN/CNN handwritten assignment | [GAN-LSTM-GRU-RNN-CNN-Architectures_handwritten-notes_university-assignment.pdf](../02_Deep_Learning_Foundations/handwritten_notes/GAN-LSTM-GRU-RNN-CNN-Architectures_handwritten-notes_university-assignment.pdf) |
+| 27 | Bias-variance notes | [Bias-Variance-Decomposition-Cornell_handwritten-notes_undated.pdf](../01_Maths_and_Classical_ML/handwritten_notes/Bias-Variance-Decomposition-Cornell_handwritten-notes_undated.pdf) |
+| 29 | Ultra-Scale notes | [Ultra-Scale-Playbook-parallelism_handwritten-notes_2025-03-06.pdf](../04_Training_and_Inference_at_Scale/handwritten_notes/Ultra-Scale-Playbook-parallelism_handwritten-notes_2025-03-06.pdf) |
+| 29 (page) | Ultra-Scale Playbook page | [The-Ultra-Scale-Playbook_saved-web-page_Hugging-Face-Nanotron.pdf](../04_Training_and_Inference_at_Scale/saved_articles/The-Ultra-Scale-Playbook_saved-web-page_Hugging-Face-Nanotron.pdf) |
+| 31 | MemoRAG article | [MemoRAG-Teaching-RAG-to-Remember_saved-article_Florian-June_Towards-AI_2024-09.pdf](../05_RAG_Evaluation_and_MLOps/saved_articles/MemoRAG-Teaching-RAG-to-Remember_saved-article_Florian-June_Towards-AI_2024-09.pdf) |
+| 32 | Lossy embeddings article | [Vector-Embeddings-Are-Lossy_saved-article_Brian-Godsey_Towards-Data-Science_2024-09.pdf](../05_RAG_Evaluation_and_MLOps/saved_articles/Vector-Embeddings-Are-Lossy_saved-article_Brian-Godsey_Towards-Data-Science_2024-09.pdf) |
+| 33 | DeepSpeed article | [DeepSpeed-Under-the-Hood_saved-article_Srikaran_Medium_2024-04.pdf](../04_Training_and_Inference_at_Scale/saved_articles/DeepSpeed-Under-the-Hood_saved-article_Srikaran_Medium_2024-04.pdf) |
+| 34 | Making Deep Learning Go Brrrr | [Making-Deep-Learning-Go-Brrrr-From-First-Principles_saved-article_Horace-He.pdf](../04_Training_and_Inference_at_Scale/saved_articles/Making-Deep-Learning-Go-Brrrr-From-First-Principles_saved-article_Horace-He.pdf) |
+| 36 | Cost of evaluating LLM apps | [Reducing-the-Cost-of-Evaluating-LLM-Applications_saved-article_Thuwarakesh-Murallie_Towards-Data-Science_2024.pdf](../05_RAG_Evaluation_and_MLOps/saved_articles/Reducing-the-Cost-of-Evaluating-LLM-Applications_saved-article_Thuwarakesh-Murallie_Towards-Data-Science_2024.pdf) |
+| 38 | Diffusion video link | [Diffusion-Models_YouTube-guide_link.txt](original_txt_files/Diffusion-Models_YouTube-guide_link.txt) |
+| 39 | ML Engineering book | [03_Machine-Learning-Engineering-Open-Book_Stas-Bekman.pdf](../08_Books/03_Machine-Learning-Engineering-Open-Book_Stas-Bekman.pdf) |
+| 40 | Fine-tuning survey | [Ultimate-Guide-to-Fine-Tuning-LLMs_survey_CeADAR_2024_arXiv-2408.13296.pdf](../07_Research_Papers/04_Fine-tuning_and_Prompting/Ultimate-Guide-to-Fine-Tuning-LLMs_survey_CeADAR_2024_arXiv-2408.13296.pdf) |
+| 41 | EDA tweet screenshot | [EDA-guidelines_Itai-Yanai-tweet-screenshot_shared-by-Ravi-Kiran-sir.png](../01_Maths_and_Classical_ML/images/EDA-guidelines_Itai-Yanai-tweet-screenshot_shared-by-Ravi-Kiran-sir.png) |
+| 42 | Yann Dubois eval talk link | [Scalable-Evaluation-of-LLMs_Yann-Dubois_YouTube_link.txt](original_txt_files/Scalable-Evaluation-of-LLMs_Yann-Dubois_YouTube_link.txt) |
+| 43 | CS229 handwritten notes | [Stanford-CS229_complete-handwritten-notes_by-Devansh-Chaudhary_third-party.pdf](../01_Maths_and_Classical_ML/handwritten_notes/Stanford-CS229_complete-handwritten-notes_by-Devansh-Chaudhary_third-party.pdf) |
+| 44 | Transformers resource list | [Transformers_resource-list_RNN-attention-ViT.md](../03_Transformers_and_LLMs/Transformers_resource-list_RNN-attention-ViT.md) |
+| 54 | RAG best practices paper | [RAG-Best-Practices_Searching-for-Best-Practices-in-RAG_Fudan_2024_arXiv-2407.01219.pdf](../07_Research_Papers/08_Evaluation_Hallucination_and_RAG/RAG-Best-Practices_Searching-for-Best-Practices-in-RAG_Fudan_2024_arXiv-2407.01219.pdf) |
+| 35, 37 | LinkedIn post snapshots | [README.md](linkedin_posts/README.md) |
+
+---
+
+## Original text
 Other folders: 
 
     Notes from Group folder:

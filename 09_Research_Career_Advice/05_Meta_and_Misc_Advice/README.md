@@ -48,13 +48,24 @@ What we don’t see however is the impact of daily decisions that aren’t easil
 
 - [https://twitter.com/gregisenberg/status/1694042416422981736](https://twitter.com/gregisenberg/status/1694042416422981736)
 
+## Gallery of one-page lessons
 
-![Untitled](Untitled%201.png)
-![Untitled](Untitled%202.png)
-![Untitled](Untitled%203.png)
-![Untitled](Untitled%204.png)
-![Untitled](Untitled%205.png)
-![Untitled](Untitled%206.png)
-![Untitled](Untitled%207.png)
-![Untitled](Untitled%208.png)
-![Untitled](Untitled%209.png)
+![Trust battery](images/trust-battery.png)
+
+![Cost of being late: 10 minutes times 10 people](images/cost-of-being-late.png)
+
+![Plan ahead (the D squeezed below)](images/plan-ahead-billboard.png)
+
+![Rubber ducking](images/rubber-ducking.png)
+
+![Accountability ladder, 8 rungs](images/accountability-ladder.png)
+
+![Implementation intentions: I will do X at time Y in place Z](images/implementation-intentions.png)
+
+![Replicate, then innovate](images/replicate-then-innovate.png)
+
+![Jim Rohn: find a way or find an excuse](images/jim-rohn-find-a-way-quote.png)
+
+![Julia Evans: asking good questions](images/asking-good-questions-julia-evans.png)
+
+![Horse 2.0: design by requirements](images/horse-2-camel-design-by-requirements.png)

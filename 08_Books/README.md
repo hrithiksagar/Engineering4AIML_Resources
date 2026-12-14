@@ -1,33 +1,24 @@
-## This directory contains important books recommended by experts in the field.
+# 08 · Books
 
-### 1. Programming Massively Parallel Processors
-- This is a book on programming massively parallel processors, a hands-on approach.
-- This book is referred by **GPU MODE** and **UIUC GPU Teaching Toolkit**.
-- **GPU MODE:** [YouTube Channel](https://www.youtube.com/@GPUMODE)
-- **UIUC GPU Course:** [Course Link](http://gputeachingkit.hwu.crhc.illinois.edu/) *(May require DNS or VPN)*
-- **PDF:** [Programming Massively Parallel Processors](Books/1.%20programming-massively-parallel-processors-a-hands-on-approach.pdf)
+Book-length references, in the order they are most useful. The three-book trilogy is the one Prof. Ravi Kiran recommends reading **line by line**: the slower you read, the more efficient you become.
 
-### 2. An Engineer's Guide to LLMs: Handbook
-- The content of this book is distilled into this blog.
-- **Blog:** [An End-to-End Framework for Production-Ready LLMs](https://medium.com/decodingml/an-end-to-end-framework-for-production-ready-llm-systems-by-building-your-llm-twin-2cc6bb01141f)
-- **PDF:** [An Engineer's Guide to LLMs Handbook](ML-Notes/Books/3.%20An%20engineer's%20guide%20to%20LLMs%20Handbook%20-%20End-to-End%20Framework%20for%20Production-Ready%20LLMs%20%7C%20Decoding%20ML.pdf)
+| # | Book | Why it matters | Companion code / site |
+|---|---|---|---|
+| 01 | [Programming Massively Parallel Processors, 4th ed.](01_Programming-Massively-Parallel-Processors_4th-ed_Hwu-Kirk-El-Hajj.pdf) (Hwu, Kirk, El Hajj; 555 pages) | The standard CUDA/GPU programming text, referenced by GPU MODE and the UIUC GPU teaching kit. Background for FlashAttention, kernel fusion and the roofline reasoning in [`04_Training_and_Inference_at_Scale`](../04_Training_and_Inference_at_Scale/README.md). | [GPU MODE on YouTube](https://www.youtube.com/@GPUMODE), [UIUC GPU course](http://gputeachingkit.hwu.crhc.illinois.edu/) (may need VPN) |
+| 02 | [An Engineer's Guide to LLMs: End-to-End Framework for Production-Ready LLMs](02_An-Engineers-Guide-to-LLMs_LLM-Twin-handbook_Decoding-ML.pdf) (Decoding ML, 28 pages, saved Feb 2025) | Condensed handbook of the *LLM Twin* course: data gathering to LLMOps. | [Original blog](https://medium.com/decodingml/an-end-to-end-framework-for-production-ready-llm-systems-by-building-your-llm-twin-2cc6bb01141f) |
+| 03 | [Machine Learning Engineering Open Book](03_Machine-Learning-Engineering-Open-Book_Stas-Bekman.pdf) (Stas Bekman, 319 pages) | Practical guide to training large models: hardware, networking, debugging, SLURM, scalability. The original note calls it "pure gold" once you have read the Ultra-Scale and DeepSpeed material. | [Latest version on GitHub](https://github.com/stas00/ml-engineering) |
+| 04-06 | **End-to-End AI Engineer trilogy** (below) | Build an LLM, use LLMs, and ship AI applications. | |
 
-### 3. End-to-End AI Engineer Trilogy
-- This is a trilogy of books that needs to be read **line by line**. The **slower** you read, the more **efficient** you become. Highly recommended by **Professor Ravi Kiran**.
+## End-to-End AI Engineer trilogy
 
-#### **Book 1: Building a Large Language Model** - *Sebastian Raschka*
-- **GitHub:** [LLMs from Scratch](https://github.com/rasbt/LLMs-from-scratch)
-- **PDF:** [Building a Large Language Model](Books/End-End_AI_Engineer/1.%20Sebastian-Raschka-Build-a-Large-Language-Model-From-Scratch-Manning-Publications-Co-2024.pdf)
+Details also in [`End-to-End_AI_Engineer_Trilogy/README.md`](End-to-End_AI_Engineer_Trilogy/README.md).
 
-#### **Book 2: Hands-On Large Language Models** - *Jay Alammar & Maarten Grootendorst*
-- **GitHub (Hands-on Repo):** [Hands-On Large Language Models](https://github.com/HandsOnLLM/Hands-On-Large-Language-Models)
-- **PDF:** [Hands-On Large Language Models](Books/End-End_AI_Engineer/2.%20Hands-On_Large_Language_Models_-_Jay_Alammar.pdf)
+1. [Build a Large Language Model (From Scratch)](End-to-End_AI_Engineer_Trilogy/01_Build-a-Large-Language-Model-From-Scratch_Sebastian-Raschka.pdf) by Sebastian Raschka (370 pages). Code: [rasbt/LLMs-from-scratch](https://github.com/rasbt/LLMs-from-scratch). Official discussion forum: [Manning liveBook](https://livebook.manning.com/forum?product=raschka&page=1).
+2. [Hands-On Large Language Models](End-to-End_AI_Engineer_Trilogy/02_Hands-On-Large-Language-Models_Jay-Alammar-and-Maarten-Grootendorst.pdf) by Jay Alammar and Maarten Grootendorst (598 pages). Code: [HandsOnLLM/Hands-On-Large-Language-Models](https://github.com/HandsOnLLM/Hands-On-Large-Language-Models).
+3. [AI Engineering: Building Applications with Foundation Models](End-to-End_AI_Engineer_Trilogy/03_AI-Engineering_Chip-Huyen.pdf) by Chip Huyen (991 pages). Code: [chiphuyen/aie-book](https://github.com/chiphuyen/aie-book).
 
-#### **Book 3: AI Engineering** - *Chip Huyen*
-- **GitHub:** [AI Engineering Book](https://github.com/chiphuyen/aie-book)
-- **PDF:** [AI Engineering - Building Applications](Books/End-End_AI_Engineer/3.%20AI_Engineering_Building_Applications_-_Chip_Huyen.pdf)
+## Not in the repo, but recommended in the notes
+- *Machine Learning System Design Interview* (Goodreads link in the [original resource list](../10_Links_Posts_and_Videos/Original-numbered-resource-list_2024-2025.md), entry 52): interview-oriented system-design practice.
+- Deep Learning books list: [letthedataconfess/Deep-Learning-Books](https://github.com/letthedataconfess/Deep-Learning-Books).
 
----
-
-These books serve as an excellent guide for mastering AI and Large Language Models. 📚🚀
-
+> The PDFs are third-party books kept for personal study. Check each publisher's terms before redistributing.
