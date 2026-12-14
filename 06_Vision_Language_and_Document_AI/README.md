@@ -10,11 +10,11 @@ Reading order: Qwen2-VL notes → DocLLM slides → DOGE notes → MinerU → Ro
 
 | File | Type | What it is | Plan day |
 |---|---|---|---|
-| [Qwen2-VL_handwritten-notes_2024-10-11.pdf](handwritten_notes/Qwen2-VL_handwritten-notes_2024-10-11.pdf) | ✍️ Handwritten | 2 pages on Qwen2-VL: capabilities and limits, ViT (~600M) + Qwen2, naive dynamic resolution, M-RoPE. | D25 |
-| [DOGE-paper_handwritten-notes_2025-02-07.pdf](handwritten_notes/DOGE-paper_handwritten-notes_2025-02-07.pdf) | ✍️ Handwritten | 2 pages on DOGE (document grounding and referring): 1.4M parsing data, 700K instruction data, re-render + pixel-subtraction trick, chart recipe, MinerU vs PyMuPDF. | D25–D27 |
-| [MinerU-paper_annotated-printed-scan-with-handwritten-notes.pdf](handwritten_notes/MinerU-paper_annotated-printed-scan-with-handwritten-notes.pdf) | ✍️ Annotated scan | The printed MinerU paper (arXiv 2409.18839) scanned with Hrithik's highlights, plus inserted handwritten pages: MinerU steps, synthetic-XML idea, a 'Govt-MinerU for circulars / RAG' idea. | D25–D27 |
-| [RoadSocial-paper_handwritten-notes_2025-03-30.pdf](handwritten_notes/RoadSocial-paper_handwritten-notes_2025-03-30.pdf) | ✍️ Handwritten | 4 pages on RoadSocial (VideoQA dataset): QA-type taxonomy, prompt/template pipeline and Hrithik's critical questions on ground truth and metrics. | D25 |
-| [DocLLM_literature-review-slides_by-Hrithik-Sagar.pdf](slides/DocLLM_literature-review-slides_by-Hrithik-Sagar.pdf) | 🧑‍🏫 Slides (Hrithik) | 14 Google Slides Hrithik made reviewing DocLLM: layout-aware LLM without an image encoder, disentangled spatial attention. | D25–D27 |
+| [Qwen2-VL_handwritten-notes_2024-10-11.pdf](handwritten_notes/Qwen2-VL_handwritten-notes_2024-10-11.pdf) | ✍️ Handwritten | 2 pages on Qwen2-VL: capabilities and limits, ViT (~600M) + Qwen2, naive dynamic resolution, M-RoPE. [details](#qwen2-vl) | D25 |
+| [DOGE-paper_handwritten-notes_2025-02-07.pdf](handwritten_notes/DOGE-paper_handwritten-notes_2025-02-07.pdf) | ✍️ Handwritten | 2 pages on DOGE (document grounding and referring): 1.4M parsing data, 700K instruction data, re-render + pixel-subtraction trick, chart recipe, MinerU vs PyMuPDF. [details](#doge-paper) | D25–D27 |
+| [MinerU-paper_annotated-printed-scan-with-handwritten-notes.pdf](handwritten_notes/MinerU-paper_annotated-printed-scan-with-handwritten-notes.pdf) | ✍️ Annotated scan | The printed MinerU paper (arXiv 2409.18839) scanned with Hrithik's highlights, plus inserted handwritten pages: MinerU steps, synthetic-XML idea, a 'Govt-MinerU for circulars / RAG' idea. [details](#mineru-paper) | D25–D27 |
+| [RoadSocial-paper_handwritten-notes_2025-03-30.pdf](handwritten_notes/RoadSocial-paper_handwritten-notes_2025-03-30.pdf) | ✍️ Handwritten | 4 pages on RoadSocial (VideoQA dataset): QA-type taxonomy, prompt/template pipeline and Hrithik's critical questions on ground truth and metrics. [details](#roadsocial-paper) | D25 |
+| [DocLLM_literature-review-slides_by-Hrithik-Sagar.pdf](slides/DocLLM_literature-review-slides_by-Hrithik-Sagar.pdf) | 🧑‍🏫 Slides (Hrithik) | 14 Google Slides Hrithik made reviewing DocLLM: layout-aware LLM without an image encoder, disentangled spatial attention. [details](#docllm) | D25–D27 |
 
 _Plan day = day in the 30-day interview plan, see [`00_Interview_Prep`](../00_Interview_Prep/README.md)._
 
@@ -34,15 +34,15 @@ The date in the old DOGE filename said 2026; the scan's metadata and the git his
 
 Each entry below was written after opening and reading the file page by page. Handwritten files have no text layer, so these descriptions are the searchable version of them.
 
-### [Qwen2-VL_handwritten-notes_2024-10-11.pdf](handwritten_notes/Qwen2-VL_handwritten-notes_2024-10-11.pdf)
+### Qwen2 VL
 
-_Renamed from_ `Main/14_QWEN2 VL 11 Oct 2024.pdf`
+File: [Qwen2-VL_handwritten-notes_2024-10-11.pdf](handwritten_notes/Qwen2-VL_handwritten-notes_2024-10-11.pdf) · renamed from `Main/14_QWEN2 VL 11 Oct 2024.pdf`
 
-**(b) Type / legibility:** Handwritten, purple/maroon ink on plain paper. Neat and legible; a few words slightly ambiguous.
+**Type and legibility:** Handwritten, purple/maroon ink on plain paper. Neat and legible; a few words slightly ambiguous.
 
-**(c) Source:** No URL. Page 1 says "[Paper submitted on 18 Sept 24]", i.e. the Qwen2-VL paper (and presumably the accompanying Qwen blog, guess; no link written).
+**Source:** No URL. Page 1 says "[Paper submitted on 18 Sept 24]", i.e. the Qwen2-VL paper (and presumably the accompanying Qwen blog, guess; no link written).
 
-**(d) Contents**
+**Contents**
 - Page 1 "QWEN2 VL" (headline bullets, arrows):
   - SOTA image understanding across various resolutions and aspect ratios.
   - Extended video comprehension: videos over 20 min long, high-quality video-based QA, content creation, dialogue.
@@ -56,24 +56,24 @@ _Renamed from_ `Main/14_QWEN2 VL 11 Oct 2024.pdf`
   - Innovation 2: "Multimodal Rotary Position Embeddings (M-RoPE)": decomposes the original rotary embedding into 3 components; diagram shows a line labelled 1D at the ends and 2D in the middle (the third 3D/temporal component is shown as "1D ... 2D ... 3D" on the bracket, hard to tell exactly; guess: temporal/height/width). Note says it "helps simultaneously capture the 3 positional information to understand complex multimodal data".
 - Diagram: a brace under "ViT + Qwen2 LM" showing 600M parameters; a number-line style sketch for M-RoPE dimensions.
 
-**(e) Interview questions this helps answer**
+**Interview questions this helps answer**
 1. What is the architecture of Qwen2-VL (ViT encoder + LLM decoder) and how many parameters is the vision tower?
 2. What is "naive dynamic resolution" and why is it better than resizing every image to a fixed size?
 3. What is M-RoPE and why decompose rotary embeddings into temporal/height/width parts?
 4. How does a VLM handle video (frames as visual tokens, long-context video QA)?
 5. What are known failure modes of current VLMs (counting, 3D spatial reasoning, audio)?
 
-**(f) Plan-day mapping:** Day 25 (VLMs, Qwen-VL). Secondary link to Day 13 (positional embeddings/RoPE).
+**Plan-day mapping:** Day 25 (VLMs, Qwen-VL). Secondary link to Day 13 (positional embeddings/RoPE).
 
-**(g) Issues / flags:** The three M-RoPE axes are not named explicitly on the page (only "1D, 2D, 3D"); the 600M figure is per the note. No personal info.
-
----
+**Issues and flags:** The three M-RoPE axes are not named explicitly on the page (only "1D, 2D, 3D"); the 600M figure is per the note. No personal info.
 
 ---
 
-### [DOGE-paper_handwritten-notes_2025-02-07.pdf](handwritten_notes/DOGE-paper_handwritten-notes_2025-02-07.pdf)
+---
 
-_Renamed from_ `Research_Papers/DOGE paper 7 Feb 2026.pdf`
+### DOGE paper
+
+File: [DOGE-paper_handwritten-notes_2025-02-07.pdf](handwritten_notes/DOGE-paper_handwritten-notes_2025-02-07.pdf) · renamed from `Research_Papers/DOGE paper 7 Feb 2026.pdf`
 
 - **Date, and a conflict to resolve:** The existing filename says "7 Feb 2026", but the PDF's own metadata says created 7 Feb 2025 20:38 IST by "Adobe Scan for iOS 25.01.21" (an app build from Jan 2025; it could not have been used to scan in Feb 2026 unless badly out of date), and git shows the file was first committed on 2025-02-07 (the day before "DOGE Paper.pdf" annotated copy was committed on 2025-02-06). So "2026" is almost certainly a typo; use **2025-02-07**.
 - **Type:** handwritten notes (blue ink, notebook paper, scanned with Adobe Scan, 2 pages, ~525x842 pt, ~340 KB). Page 2 is mostly empty (spiral-binding shadow at left).
@@ -100,9 +100,9 @@ _Renamed from_ `Research_Papers/DOGE paper 7 Feb 2026.pdf`
 
 ---
 
-### [MinerU-paper_annotated-printed-scan-with-handwritten-notes.pdf](handwritten_notes/MinerU-paper_annotated-printed-scan-with-handwritten-notes.pdf)
+### MinerU paper
 
-_Renamed from_ `Research_Papers/MinerU_Scanned.pdf`
+File: [MinerU-paper_annotated-printed-scan-with-handwritten-notes.pdf](handwritten_notes/MinerU-paper_annotated-printed-scan-with-handwritten-notes.pdf) · renamed from `Research_Papers/MinerU_Scanned.pdf`
 
 - **Type:** annotated printed paper, scanned (11 pages, no text layer, 5.4 MB); blue ink underlines, circles, brackets and margin comments; a few yellow/orange highlighter strokes (p1, p6); one page (p3) is a **full handwritten page** inserted into the scan; page 4 has the heaviest marginalia. No embedded PDF annotations (it is a flat image scan).
 - **Source paper:** "MinerU: An Open-Source Solution for Precise Document Content Extraction", Bin Wang, Chao Xu, Xiaomeng Zhao, Linke Ouyang, ... Conghui He (Shanghai AI Laboratory). arXiv:2409.18839v1 [cs.CV], 27 Sep 2024. 10 pages in the printed paper (+1 handwritten page inserted as p3, so the scan's page numbers are offset by one after p2).
@@ -131,9 +131,9 @@ _Renamed from_ `Research_Papers/MinerU_Scanned.pdf`
 
 ---
 
-### [RoadSocial-paper_handwritten-notes_2025-03-30.pdf](handwritten_notes/RoadSocial-paper_handwritten-notes_2025-03-30.pdf)
+### RoadSocial paper
 
-_Renamed from_ `Research_Papers/RoadSocia_paper notes 30 Mar 2025.pdf`
+File: [RoadSocial-paper_handwritten-notes_2025-03-30.pdf](handwritten_notes/RoadSocial-paper_handwritten-notes_2025-03-30.pdf) · renamed from `Research_Papers/RoadSocia_paper notes 30 Mar 2025.pdf`
 
 - **Type:** handwritten notes with **two ink colours**: blue = summary of the paper, dark purple/violet = his own questions (marked "(Q)") written as the reading goes on. 4 pages, spiral notebook photo-scans, ~1.1 MB. Note: the folder spelling is "RoadSocia_" (missing "l").
 - **Source paper:** "RoadSocial: A Diverse VideoQA Dataset and Benchmark for Road Event Understanding from Social Video Narratives", Chirag Parikh*, Deepti Rawat*, Rakshitha R. T., Tathagata Ghosh, Ravi Kiran Sarvadevabhatla (CVIT & iHub-Data, IIIT Hyderabad). arXiv:2503.21459v1 [cs.CV], 27 Mar 2025 (CVPR-style paper; website roadsocial.github.io). The repo's `RoadSocial.pdf` (74 pages incl. appendix, highlighted) is the same paper.
@@ -155,9 +155,9 @@ _Renamed from_ `Research_Papers/RoadSocia_paper notes 30 Mar 2025.pdf`
 
 ---
 
-### [DocLLM_literature-review-slides_by-Hrithik-Sagar.pdf](slides/DocLLM_literature-review-slides_by-Hrithik-Sagar.pdf)
+### DocLLM
 
-_Renamed from_ `Research_Papers/DocLLM_Presentation.pdf`
+File: [DocLLM_literature-review-slides_by-Hrithik-Sagar.pdf](slides/DocLLM_literature-review-slides_by-Hrithik-Sagar.pdf) · renamed from `Research_Papers/DocLLM_Presentation.pdf`
 
 - **Type:** slides (Google Slides export, 14 slides, 16:9, text-selectable; author line "- Hrithik Sagar" on slide 1; orange slab-serif headings).
 - **Source paper:** "DocLLM: A Layout-Aware Generative Language Model for Multimodal Document Understanding", Dongsheng Wang, Natraj Raman, Mathieu Sibue, Zhiqiang Ma, Petr Babkin, Simerjot Kaur, Yulong Pei, Armineh Nourbakhsh, Xiaomo Liu (JPMorgan AI Research). arXiv:2401.00908v1 [cs.CL], 31 Dec 2023 (the repo also has the full paper `DocLLM.pdf`, 16 pages, annotated).

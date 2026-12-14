@@ -9,7 +9,7 @@ CS229 Lectures 10-11 in [`01_Maths_and_Classical_ML`](../01_Maths_and_Classical_
 
 | File | Type | What it is | Plan day |
 |---|---|---|---|
-| [GAN-LSTM-GRU-RNN-CNN-Architectures_handwritten-notes_university-assignment.pdf](handwritten_notes/GAN-LSTM-GRU-RNN-CNN-Architectures_handwritten-notes_university-assignment.pdf) | ✍️ Handwritten | 13 pages: GAN, LSTM, GRU, RNN and CNN written up as a university deep-learning assignment (contains a few content slips, flagged below). | D10, D12, D17 |
+| [GAN-LSTM-GRU-RNN-CNN-Architectures_handwritten-notes_university-assignment.pdf](handwritten_notes/GAN-LSTM-GRU-RNN-CNN-Architectures_handwritten-notes_university-assignment.pdf) | ✍️ Handwritten | 13 pages: GAN, LSTM, GRU, RNN and CNN written up as a university deep-learning assignment (contains a few content slips, flagged below). [details](#gan-lstm-gru-rnn-cnn-architectures) | D10, D12, D17 |
 | [README.md](Starter-Syllabus_ML-and-Neural-Networks/README.md) | 🔗 Link list | Notion-derived starter syllabus: Python, Andrew Ng ML/NN lectures, cs231n, fast.ai, StatQuest, Karpathy Zero-to-Hero, PyTorch tutorials, matrix calculus. | D2, D8–D10 |
 | [Misc-Python-Notes.md](Starter-Syllabus_ML-and-Neural-Networks/Misc-Python-Notes.md) | 🔗 Link list | One note on why Python methods take `self`. | - |
 | [ML-NN-roadmap-screenshot.png](Starter-Syllabus_ML-and-Neural-Networks/images/ML-NN-roadmap-screenshot.png) | 🖼️ Image | Dark-mode GitHub screenshot of a four-section roadmap (maths, coding, ML, DL) referenced from the syllabus. | - |
@@ -37,13 +37,13 @@ Content slips noted while reading (Generator/Discriminator labels reversed, a sa
 
 Each entry below was written after opening and reading the file page by page. Handwritten files have no text layer, so these descriptions are the searchable version of them.
 
-### [GAN-LSTM-GRU-RNN-CNN-Architectures_handwritten-notes_university-assignment.pdf](handwritten_notes/GAN-LSTM-GRU-RNN-CNN-Architectures_handwritten-notes_university-assignment.pdf)
+### GAN LSTM GRU RNN CNN Architectures
 
-_Renamed from_ `Main/8_GAN LSTM RNN CNN architectures 20 Dec 2023.pdf`
+File: [GAN-LSTM-GRU-RNN-CNN-Architectures_handwritten-notes_university-assignment.pdf](handwritten_notes/GAN-LSTM-GRU-RNN-CNN-Architectures_handwritten-notes_university-assignment.pdf) · renamed from `Main/8_GAN LSTM RNN CNN architectures 20 Dec 2023.pdf`
 
-**(b) Type / legibility:** Handwritten, blue ink, on ruled notebook pages. Strong show-through (bleed-through) of the writing on the reverse side makes some pages look noisy, but the front text is legible. Photographed with greenery visible at edges (a photo of a notebook, not flatbed). Diagram pages (LSTM, RNN, CNN) are rough sketches.
+**Type and legibility:** Handwritten, blue ink, on ruled notebook pages. Strong show-through (bleed-through) of the writing on the reverse side makes some pages look noisy, but the front text is legible. Photographed with greenery visible at edges (a photo of a notebook, not flatbed). Diagram pages (LSTM, RNN, CNN) are rough sketches.
 
-**(c) Source:** Title "Deep Learning Assignment". It is a university assignment ("CSE C G2 [VII]" is written, meaning a branch/section/group/semester label). No URL, textbook or paper is cited. The phrasing in several places looks copied from web articles (the GAN, GRU vs LSTM and CNN padding passages read like blog text), but that is a guess.
+**Source:** Title "Deep Learning Assignment". It is a university assignment ("CSE C G2 [VII]" is written, meaning a branch/section/group/semester label). No URL, textbook or paper is cited. The phrasing in several places looks copied from web articles (the GAN, GRU vs LSTM and CNN padding passages read like blog text), but that is a guess.
 
 **(d) Contents (numbered sections as the owner numbered them)**
 - **p1:** Header with the date, "Deep Learning Assignment" and personal identifiers (see (g)). **1. GAN (Generative Adversarial Network):** an ML model in which 2 neural networks compete with each other to become more accurate in their predictions; typically unsupervised; uses a cooperative zero-sum game framework (as written; GANs are adversarial/competitive); the two NNs are Generator ("CNN") and Discriminator ("de-CNN", as written). Generator goal: artificially manufacture outputs that could easily be mistaken for real data. Discriminator goal: identify which outputs it receives have been artificially created.
@@ -60,7 +60,7 @@ _Renamed from_ `Main/8_GAN LSTM RNN CNN architectures 20 Dec 2023.pdf`
 - **p12:** **7. Architecture of CNN:** diagram: input image, convolution + ReLU, pooling, flattened, fully connected, softmax (labelled "classification"). CNN = deep learning algorithm; takes an input image, assigns importance to various aspects/objects and is able to differentiate one from the other; preprocessing required is lower than other classification algorithms; architecture is analogous to the connectivity pattern of neurons in the human brain; performs better fitting to the image dataset due to reduction in the number of parameters involved and reusability of weights. "Convolution layer / Kernel": the element involved in carrying out the convolution operation is the 1st part of a convolutional layer.
 - **p13:** Objective: extract high-level features such as edges. The 1st layer captures low-level features such as edges, colour, gradient orientation; adding more layers, it adapts to high-level features. **Same padding:** when a 5x5 (image) is augmented to 6x6 and a 3x3 kernel is applied, it turns out to be 5x5, hence the name. **Valid padding:** performing the same operation without padding. **Pooling layer:** reduces spatial size of the convolved feature, decreases the computational power required to process the data through dimensionality reduction; used while extracting dominant features ("rotational and positional invariant"). Max pooling: performs as noise suppressant, denoising and dimensionality reduction; Average pooling: dimensionality reduction; max pooling is "a lot better than average pooling" (as written).
 
-**(e) Interview questions this helps answer**
+**Interview questions this helps answer**
 1. Explain the GAN minimax game: generator vs discriminator objectives, losses, alternating updates, and failure modes (mode collapse, vanishing generator gradient).
 2. Write the LSTM equations (forget, input, candidate, output gates, C_t and H_t) and explain why the cell state fixes vanishing gradients.
 3. Compare RNN, LSTM and GRU (gates, parameter counts, when to use each).

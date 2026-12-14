@@ -32,6 +32,29 @@ It started as *Research4AIML*, a shared notebook with peers at IIIT Hyderabad, a
 
 Each folder's `README.md` has a table of its files and an **in-depth description of every file** (pages, topics, formulas, source links, known mistakes, interview questions it helps with).
 
+## Repository layout
+
+```text
+Engineering4AIML_Resources/
+├── README.md                          ← you are here
+├── LICENSE                            Apache 2.0
+├── docs/                              rename map + the original pre-restructure README
+├── 00_Interview_Prep/                 30-day study map, topic checklist, gap analysis
+├── 01_Maths_and_Classical_ML/         handwritten_notes/ · images/
+├── 02_Deep_Learning_Foundations/      handwritten_notes/ · Starter-Syllabus_ML-and-Neural-Networks/
+├── 03_Transformers_and_LLMs/          handwritten_notes/ · saved_articles/
+├── 04_Training_and_Inference_at_Scale/ handwritten_notes/ · saved_articles/
+├── 05_RAG_Evaluation_and_MLOps/       handwritten_notes/ · saved_articles/ · guides/
+├── 06_Vision_Language_and_Document_AI/ handwritten_notes/ · slides/
+├── 07_Research_Papers/                01_Language_Model_Foundations … 09_Datasets_Benchmarks_and_Other_NLP
+├── 08_Books/                          + End-to-End_AI_Engineer_Trilogy/
+├── 09_Research_Career_Advice/         01_Presentation … 09_Group_Meeting (each with images/)
+├── 10_Links_Posts_and_Videos/         linkedin_posts/ · original_txt_files/
+└── 11_About_and_Contact/              website snapshots, CV, website_source/
+```
+
+Convention: a folder's `README.md` is its index; `handwritten_notes/` holds Hrithik's scans, `saved_articles/` holds web pages printed to PDF, and primary papers always live in `07_Research_Papers`.
+
 ## Handwritten notes index
 
 Everything handwritten, by topic. Handwritten PDFs have no text layer, so the folder READMEs describe their contents page by page.
