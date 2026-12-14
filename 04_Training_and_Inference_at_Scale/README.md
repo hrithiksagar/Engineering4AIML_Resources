@@ -208,7 +208,7 @@ _Renamed from_ `Main/JPG_1. Stanford CS229 LLM Lecture Notes.jpg`
 
 _Renamed from_ `Main/13_DeepSpeed Under the Hood_ Revolutionising AI with Large-Scale Model Training _ by Srikaran _ Medium.pdf`
 
-**Type:** Medium article by Srikaran (published 9 Apr 2024), printed to PDF on 9 Oct 2024, 25 pages. **Contents:** what DeepSpeed is (Microsoft's PyTorch optimisation library), why training billion-parameter models hits hardware limits, a refresher on data vs model parallelism (and why plain data parallelism does not shrink per-device memory while model parallelism does not scale well across nodes, using Megatron-LM as the example), then the DeepSpeed techniques for memory optimisation and communication efficiency (the ZeRO family and offloading). **Use:** gives the 'why' behind ZeRO-1/2/3 that the handwritten Ultra-Scale notes only list. Matches the README (original list) entry about large-scale training.
+**Type:** Medium article by Srikaran (published 9 Apr 2024), printed to PDF on 9 Oct 2024, 25 pages. **Contents:** what DeepSpeed is (Microsoft's PyTorch optimisation library), why training billion-parameter models hits hardware limits, a refresher on data vs model parallelism (and why plain data parallelism does not shrink per-device memory while model parallelism does not scale well across nodes, using Megatron-LM as the example), then data parallelism, tensor parallelism and pipeline parallelism, DeepSpeed's ZeRO memory optimisation, and DeepSpeed sparse attention (the challenge with standard attention, how sparse attention works, benefits and applications). **Use:** gives the 'why' behind ZeRO-1/2/3 that the handwritten Ultra-Scale notes only list. Matches the README (original list) entry about large-scale training.
 
 ---
 

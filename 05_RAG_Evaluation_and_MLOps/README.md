@@ -51,7 +51,7 @@ _Renamed from_ `Main/18_How to Reduce the Cost of Evaluating LLM Applications. _
 
 _Renamed from_ `Main/11_working with git on multiple folders inside docker and managing ssh keys.pdf`
 
-**Type:** a step-by-step guide exported to PDF (10 pages, dated 22 Feb 2025). **Contents:** build and run a Docker image with the host UID/GID, mount a project folder, install and configure Git (user name/email), generate an RSA SSH key and add it to GitHub, start `ssh-agent` and `ssh-add` after every container restart (containers are stateless), verify with `ssh -T git@github.com`, then commit and push. It also covers working with multiple GitHub users. **Use:** practical infra recipe for cluster work. Note: it contains example host paths from a lab server; no keys or tokens.
+**Type:** a step-by-step guide exported to PDF (10 pages, dated 22 Feb 2025). **Contents:** build and run a Docker image with the host UID/GID, mount a project folder, install and configure Git (user name/email), generate an RSA SSH key and add it to GitHub, start `ssh-agent` and `ssh-add` after every container restart (containers are stateless), verify with `ssh -T git@github.com`, then commit and push. It also shows a custom `~/.ssh/config` host alias with a dedicated identity file for a second GitHub account, and a one-line `.bashrc` trick to auto-load the key. **Use:** practical infra recipe for cluster work. Note: it contains example host paths from a lab server; no keys or tokens.
 
 ---
 

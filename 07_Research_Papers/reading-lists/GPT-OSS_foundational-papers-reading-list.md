@@ -1,3 +1,9 @@
+# GPT-OSS foundational papers: reading list
+
+Original note (kept verbatim below) on the papers that underlie OpenAI's gpt-oss models. Local copies: FlashAttention notes in [`04_Training_and_Inference_at_Scale`](../../04_Training_and_Inference_at_Scale/README.md), DeepSeek-R1 in [`03_Reasoning_and_RL`](../03_Reasoning_and_RL/).
+
+---
+
 - Some other important papers, that are used to build OpenAI GPT OSS model.
 
 (1) Longformer: Introduces sliding window attention, a form of sparse attention that is utilized in alternating layers of both gpt-oss models.
