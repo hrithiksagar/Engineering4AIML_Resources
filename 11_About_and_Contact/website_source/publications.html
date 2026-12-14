@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Publications — Hrithik Sagar Rachakonda</title>
+<meta name="description" content="Publications by Hrithik Sagar Rachakonda — DoCoG (ECCV 2026), M3Grounder (CVPR 2026), Patram-7B, and earlier work.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --paper:#FCFCFA;--paper-2:#F4F4F0;--ink:#16181D;--muted:#565B65;--faint:#9BA0A8;
+  --line:#E5E5DF;--mark:#FFE873;--link:#2545C8;
+  --serif:'Newsreader',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.68;-webkit-font-smoothing:antialiased}
+::selection{background:var(--mark);color:var(--ink)}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
+.wrap{max-width:960px;margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
+
+nav{position:sticky;top:0;z-index:50;background:rgba(252,252,250,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:960px;margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem);height:58px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.nav-name{font-family:var(--serif);font-size:1.08rem;font-weight:500;color:var(--ink)}
+.nav-name:hover{text-decoration:none}
+.nav-links{display:flex;gap:1.6rem;list-style:none}
+.nav-links a{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.nav-links a:hover{color:var(--ink);text-decoration:none}
+
+header.page{padding:clamp(3rem,8vh,5.5rem) 0 clamp(1.5rem,4vh,2.5rem)}
+.kicker{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+header.page h1{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.5vw,3rem);letter-spacing:-.01em}
+header.page p.sub{margin-top:.9rem;color:var(--muted);font-size:1rem}
+header.page p.sub a{border-bottom:1px solid var(--line);padding-bottom:1px;color:var(--ink)}
+header.page p.sub a:hover{border-color:var(--ink);text-decoration:none}
+
+.year{
+  font-family:var(--mono);font-size:.74rem;font-weight:500;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);
+  margin:2.6rem 0 1.2rem;display:flex;align-items:baseline;gap:.75rem;
+}
+.year::after{content:"";flex:1;height:1px;background:var(--line);transform:translateY(-3px)}
+
+.pub{padding:1.5rem 0}
+.pub + .pub{border-top:1px dashed var(--line)}
+.venue{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;color:var(--ink);
+  background:var(--mark);border-radius:3px;display:inline-block;padding:.14rem .5rem;margin-bottom:.6rem;
+}
+.venue.soft{background:var(--paper-2);color:var(--muted)}
+.pub h3{font-family:var(--serif);font-weight:500;font-size:1.3rem;line-height:1.3;margin-bottom:.35rem;letter-spacing:-.005em}
+.authors{font-size:.9rem;color:var(--muted);margin-bottom:.35rem}
+.authors b{color:var(--ink);font-weight:600}
+.authors .note{font-family:var(--mono);font-size:.73rem;color:var(--faint)}
+.where{font-size:.86rem;color:var(--faint);font-style:italic;margin-bottom:.6rem}
+.pub-links{display:flex;flex-wrap:wrap;gap:.4rem 1.3rem;margin-top:.5rem}
+.pub-links a{font-family:var(--mono);font-size:.78rem}
+
+details{margin-top:.7rem;max-width:68ch}
+summary{
+  font-family:var(--mono);font-size:.78rem;color:var(--muted);cursor:pointer;
+  list-style:none;display:inline-flex;align-items:center;gap:.4rem;user-select:none;
+}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font-size:.9rem;color:var(--faint);transition:transform .2s}
+details[open] summary::before{content:"–"}
+summary:hover{color:var(--ink)}
+details p{
+  margin-top:.7rem;font-size:.9rem;color:var(--muted);
+  background:var(--paper-2);border:1px solid var(--line);border-radius:6px;
+  padding:1rem 1.2rem;
+}
+
+footer{border-top:1px solid var(--line);margin-top:3.5rem;padding:2.2rem 0 2.5rem}
+.foot-links{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-bottom:1.6rem}
+.foot-links a{font-family:var(--mono);font-size:.8rem;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:1px}
+.foot-links a:hover{border-color:var(--ink);text-decoration:none}
+.colophon{font-family:var(--mono);font-size:.72rem;color:var(--faint)}
+
+@media (max-width:720px){.nav-links{display:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-name" href="index.html">Hrithik Sagar</a>
+    <ul class="nav-links">
+      <li><a href="index.html#news">News</a></li>
+      <li><a href="index.html#research">Research</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="publications.html">Publications</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<header class="page">
+  <p class="kicker">Rachakonda Hrithik Sagar</p>
+  <h1>Publications</h1>
+  <p class="sub">Full list also on <a href="https://scholar.google.com/citations?user=pfHRAAkAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
+</header>
+
+<!-- ═══ 2026 ═══ -->
+<p class="year">2026</p>
+
+<article class="pub">
+  <span class="venue">ECCV 2026</span>
+  <h3>DoCoG: Mask-based Multi-Type Grounded Chain-of-Thought for Document QA</h3>
+  <p class="authors">Sai Madhusudan*, Jyothi Swaroopa*, <b>Rachakonda Hrithik Sagar*</b>, et&nbsp;al. <span class="note">(*equal contribution)</span></p>
+  <p class="where">European Conference on Computer Vision (ECCV), 2026 — Malmö, Sweden</p>
+  <div class="pub-links">
+    <a href="#" target="_blank">paper</a>
+    <a href="#" target="_blank">project page</a>
+    <a href="#" target="_blank">code</a>
+  </div>
+  <details>
+    <summary>abstract</summary>
+    <p>DoCoG extends document grounding from final answers to the reasoning process itself. Each step of the chain-of-thought is grounded in textual and graphical document elements — tables, figures, charts, and text spans — through a Grounding Interaction Module with dedicated grounding tokens, producing reasoning traces that are verifiable against the source document at every step.</p>
+  </details>
+</article>
+
+<article class="pub">
+  <span class="venue">CVPR 2026</span>
+  <h3>M3Grounder: Mask-Based Multi-Span and Multi-Granular Grounding for Document QA</h3>
+  <p class="authors">…, Jyothi Swaroopa†, <b>Rachakonda Hrithik Sagar†</b>, et&nbsp;al. <span class="note">(†equal contribution)</span></p>
+  <p class="where">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2026 — Main Conference</p>
+  <div class="pub-links">
+    <a href="https://m3grounder.github.io/" target="_blank" rel="noopener">project page</a>
+    <a href="#" target="_blank">paper</a>
+    <a href="#" target="_blank">dataset</a>
+  </div>
+  <details>
+    <summary>abstract</summary>
+    <p>M3Grounder performs mask-based grounding for Document VQA where evidence spans multiple regions and granularities — from single words to lines, blocks, and figures. Alongside the model, we introduce GroundingDocQA, a large-scale dataset of 200K documents and 2M QA pairs. M3Grounder achieves state-of-the-art results on DOGR-Bench, BoundingDocs, and MMDocBench.</p>
+  </details>
+</article>
+
+<!-- ═══ 2025 ═══ -->
+<p class="year">2025</p>
+
+<article class="pub">
+  <span class="venue soft">Open Model Release</span>
+  <h3>Patram-7B: India's First Foundational Document Vision-Language Model</h3>
+  <p class="authors">BharatGen team, incl. <b>Rachakonda Hrithik Sagar</b> — synthetic data engine, multi-node training, benchmarking lead</p>
+  <p class="where">Released on HuggingFace and IndiaAI AIKosh · 22 Indian languages</p>
+  <div class="pub-links">
+    <a href="https://huggingface.co/bharatgenai/patram-7b-instruct" target="_blank" rel="noopener">model</a>
+    <a href="#" target="_blank">aikosh</a>
+  </div>
+  <details>
+    <summary>details</summary>
+    <p>Patram-7B is India's first foundational vision-language model for document understanding, supporting 22 Indian languages. Contributions: a synthetic data engine generating 10M QA pairs across 400K documents, multi-node distributed training on 64 H100 GPUs, and end-to-end evaluation and benchmarking for the public release.</p>
+  </details>
+</article>
+
+<!-- ═══ Earlier ═══ -->
+<p class="year">Earlier work</p>
+
+<article class="pub">
+  <span class="venue soft">Springer · AIR 2022</span>
+  <h3>Women Assault Detection and Providing Help Using Pitch</h3>
+  <p class="authors"><b>Rachakonda Hrithik Sagar</b>, L. Krishna Sai Raj Goud, Aastha Sharma, Tuiba Ashraf, Arun Prakash Agrawal</p>
+  <p class="where">International Conference on Advancements in Interdisciplinary Research (AIR 2022), Springer</p>
+  <div class="pub-links">
+    <a href="https://ieeexplore.ieee.org/document/10171548" target="_blank" rel="noopener">paper</a>
+  </div>
+  <details>
+    <summary>abstract</summary>
+    <p>Proposes an economically viable solution for women's safety by intercepting the pitch of female voices using sound-frequency sensors — affordable, portable, and deployable in rural areas where CCTV is infeasible. Implemented with sound-frequency sensors, a GSM/GPRS module, Arduino, and Raspberry Pi.</p>
+  </details>
+</article>
+
+<article class="pub">
+  <span class="venue soft">IJTRS · 2021</span>
+  <h3>Malignant Skin Cancer Detection Using Convolutional Neural Networks</h3>
+  <p class="authors"><b>Rachakonda Hrithik Sagar</b>, Abhishek Bingi, Aashray Pola, Krishna Sai Raj Goud, Tuiba Ashraf, Subrata Sahana</p>
+  <p class="where">International Journal of Technical Research and Science</p>
+  <div class="pub-links">
+    <a href="https://arxiv.org/pdf/2109.02351.pdf" target="_blank" rel="noopener">paper</a>
+  </div>
+  <details>
+    <summary>abstract</summary>
+    <p>A CNN-based system for early detection of malignant skin cancer, classifying skin lesion images as harmful or harmless to assist dermatologists in early diagnosis of melanoma and other skin cancers.</p>
+  </details>
+</article>
+
+<article class="pub">
+  <span class="venue soft">Springer LNEE · 2020</span>
+  <h3>Revolution of AI-Enabled Health Care Chat-Bot System for Patient Assistance</h3>
+  <p class="authors"><b>Rachakonda Hrithik Sagar</b>, Tuiba Ashraf, Aastha Sharma, Krishna Sai Raj Goud, Subrata Sahana, Anil Kumar Sagar</p>
+  <p class="where">Lecture Notes in Electrical Engineering, Springer — Oral presentation</p>
+  <details>
+    <summary>abstract</summary>
+    <p>An AI healthcare chatbot for patient assistance using intent understanding and decision-tree-based follow-up intents (Dialogflow) to predict likely conditions from patient conversations, exploring NLP techniques for conversational medical triage.</p>
+  </details>
+</article>
+
+<article class="pub">
+  <span class="venue soft">Patent · 2021–22</span>
+  <h3>Oral Healthcare Management Device</h3>
+  <p class="authors"><b>Rachakonda Hrithik Sagar</b>, et&nbsp;al.</p>
+  <p class="where">Indian Patent Application 202111040354</p>
+</article>
+
+<footer>
+  <div class="foot-links">
+    <a href="index.html">← back home</a>
+    <a href="mailto:hrithiksagar.rachakonda@gmail.com">email</a>
+    <a href="https://scholar.google.com/citations?user=pfHRAAkAAAAJ" target="_blank" rel="noopener">google scholar</a>
+  </div>
+  <p class="colophon">© 2026 Rachakonda Hrithik Sagar</p>
+</footer>
+
+</div>
+</body>
+</html>
