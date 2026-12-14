@@ -11,7 +11,7 @@
 
 [Thread by @Sumanth_077 on Thread Reader App](https://threadreaderapp.com/thread/1807415895041753595.html?utm_campaign=topunroll)
 
-[Misc Python Notes](Misc%20Python%20Notes.md)
+[Misc Python Notes](Misc-Python-Notes.md)
 
 ### Classical ML with Python
 
@@ -183,7 +183,7 @@ https://github.com/raghakot/keras-vis
 
 [Book: Alice’s Adventures in a differentiable wonderland](https://www.sscardapane.it/alice-book)
 
-![image.png](image.png)
+![ML and neural-network roadmap](images/ML-NN-roadmap-screenshot.png)
 
 Matrix Calculus for Deep Learning : 
 
