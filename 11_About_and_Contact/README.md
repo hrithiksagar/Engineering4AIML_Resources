@@ -31,7 +31,7 @@ Work spans grounded chain-of-thought reasoning, mask-based document grounding an
 |---|---|
 | [Website_hrithiksagar.github.io_home_snapshot_2026-12-15.pdf](Website_hrithiksagar.github.io_home_snapshot_2026-12-15.pdf) | 5-page PDF print of the homepage on 15 Dec 2026 (news, selected research, experience, open source, contact) |
 | [Website_hrithiksagar.github.io_publications_snapshot_2026-12-15.pdf](Website_hrithiksagar.github.io_publications_snapshot_2026-12-15.pdf) | 3-page PDF print of the publications page |
-| [Hrithik-Sagar_CV_downloaded-from-website_2026-12-15.pdf](Hrithik-Sagar_CV_downloaded-from-website_2026-12-15.pdf) | CV exactly as served at `/cv.pdf` (it includes a phone number: remove it before publishing elsewhere if you prefer) |
+| [Hrithik-Sagar_CV_downloaded-from-website_2026-12-15.pdf](Hrithik-Sagar_CV_downloaded-from-website_2026-12-15.pdf) | CV as served at `/cv.pdf`, with the phone number removed from the header (text and icon redacted; everything else unchanged) |
 | [`website_source/`](website_source/) | raw `index.html` and `publications.html` for archival (they load fonts and images from the live site) |
 
 Snapshots are static copies; the live site is the source of truth.

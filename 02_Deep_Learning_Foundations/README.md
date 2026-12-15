@@ -30,7 +30,7 @@ _Plan day = day in the 30-day interview plan, see [`00_Interview_Prep`](../00_In
 [`Building-blocks_article-links.md`](Building-blocks_article-links.md) holds four short explainers (CNN introduction, convolutions and backprop, Python virtual environments, Vim).
 
 ## Known issues in the handwritten assignment
-Page 1 carries identifying details (name, two ID numbers, section/semester): consider redacting before sharing widely.
+Page 1 originally carried the owner's name, two ID numbers and a section/semester label; these were blacked out on 2026-12-15 (the pixels are removed from the PDF, not just covered).
 Content slips noted while reading (Generator/Discriminator labels reversed, a same-padding example with wrong arithmetic, GRU-vs-LSTM complexity labels swapped) are listed in the card below, so you do not memorise them by accident.
 
 ## In-depth notes on each file
@@ -71,7 +71,7 @@ File: [GAN-LSTM-GRU-RNN-CNN-Architectures_handwritten-notes_university-assignmen
 **(f) 30-day plan:** Day 12 (RNN/LSTM/GRU, seq2seq) for sections 3 to 6; Day 17 (GANs) for sections 1 to 2; CNN (section 7) is not in the listed days (other, probably early-plan vision basics); the vanishing/exploding-gradient section also supports Day 9 (training).
 
 **(g) Issues / personal info**
-- **Personal identifiers on page 1:** the owner's full name, a 10-digit enrolment/ID number, a 9-digit roll number (not repeated here), and a branch/section/group/semester label ("CSE C G2 [VII]"). Recommend cropping or redacting page 1 (or dropping it) before publishing the repo publicly, or keeping the file private.
+- **Personal identifiers on page 1: redacted.** The header block under the title (name, two ID numbers, branch/section/semester label) is blacked out in this copy; only the date ("2nd dec") and the title "Deep Learning Assignment" remain visible.
 - Page 1 says "Generator: CNN, Discriminator: de-CNN", which is reversed relative to page 3 (generator uses deconvolution / transposed convolution) and page 4 (discriminator is CNN). Page 1 is the error. Page 1 also says "cooperative zero-sum game", which is contradictory (GANs are an adversarial/competitive minimax game).
 - Page 2: "these values are manually checked for success" is odd (training is automated by the loss); the claim is as written.
 - p9: the GRU/LSTM comparison table has no column headings, and the "more comp / less comp" annotations (under the left/right columns) look swapped or mis-placed, since a GRU is the simpler unit. "Input and output gate coupled by update gate" is not standard LSTM language (in GRU the update gate couples forget and input). Treat p9 with caution.
